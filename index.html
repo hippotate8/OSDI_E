@@ -27,12 +27,20 @@
     .score{font-size:32px;font-weight:800}.severity{font-weight:700}.meta{font-size:13px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1;border:none;border-radius:12px;padding:12px;font-size:15px;font-weight:700}.primary{background:#111827;color:white}.secondary{background:#eee;color:#111827}
     .note{font-size:12px;color:var(--muted);line-height:1.45;margin:18px 2px 0}
     @media (max-width:430px){.wrap{padding-left:10px;padding-right:10px}.sticky-head{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:7px}.top{gap:8px}.titlebox{max-width:55%}h1{font-size:23px;margin-bottom:3px}.sub{font-size:12.5px;line-height:1.3}.logos{gap:5px}.logos .eom{width:61px;height:49px}.logos .yes{width:83px;height:49px}.card{padding:15px 12px}.qnum{font-size:13px}.q{font-size:17px}.opts{gap:4px}.opts button{padding:8px 1px 10px}.opts button .word{font-size:11px}.opts button .num{font-size:18px}.result{bottom:6px}}
-  </style>
+  
+ #eomAdOpen{appearance:none;background:none;border:0;padding:0;cursor:pointer;flex:none}
+ #eomAd{border:0;border-radius:16px;padding:0;width:min(94vw,720px);max-height:90vh;max-height:90dvh;background:white;color:#111827;box-shadow:0 12px 60px #0005;overflow:auto;overscroll-behavior:contain}
+ #eomAd::backdrop{background:rgba(0,0,0,.68)}
+ .adHead,.adFoot{position:sticky;background:white;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:1}.adHead{top:0}.adFoot{bottom:0;justify-content:center}
+ #eomAdClose{border:0;background:#eee;border-radius:10px;padding:8px 14px;font-size:16px;cursor:pointer}
+ #eomAd .adImage{display:block;width:100%;height:auto;max-height:70vh;max-height:70dvh;object-fit:contain}
+ #eomAd .adOrder{display:block;width:100%;text-align:center;padding:12px;background:#111827;color:white;border-radius:10px;text-decoration:none;font-weight:700}
+ </style>
 </head>
 <body>
 <div class="wrap">
   <div class="sticky-head">
-    <div class="top"><div class="titlebox"><h1>OSDI Calculator</h1><div class="sub">Ocular Surface Disease Index · Please answer based on your experience during the last week.</div></div><div class="logos" aria-label="logos"><img class="eom" src="logo_eom.png" alt="EOM logo"><a href="https://yes-oph.com/" target="_blank" rel="noopener noreferrer" aria-label="YES Eye Clinic 홈페이지"><img class="yes" src="logo_yes.jpg" alt="YES Eye Clinic logo"></a></div></div>
+    <div class="top"><div class="titlebox"><h1>OSDI Calculator</h1><div class="sub">Ocular Surface Disease Index · Please answer based on your experience during the last week.</div></div><div class="logos" aria-label="logos"><button type="button" id="eomAdOpen" aria-label="Product information" aria-haspopup="dialog"><img class="eom" src="logo_eom.png" alt="EOM logo"></button><a href="https://yes-oph.com/" target="_blank" rel="noopener noreferrer" aria-label="YES Eye Clinic 홈페이지"><img class="yes" src="logo_yes.jpg" alt="YES Eye Clinic logo"></a></div></div>
     <div class="progress"><div class="bar" id="bar"></div></div>
   </div>
   <div id="questions"></div>
@@ -124,6 +132,10 @@ if ('serviceWorker' in navigator) {
   });
 }
 update();
+</script>
+<dialog id="eomAd" aria-labelledby="eomAdTitle"><div class="adHead"><strong id="eomAdTitle">Product information</strong><button id="eomAdClose" type="button" aria-label="Close">× Close</button></div><a href="https://forms.gle/JF75qJpZSKAEaaqc8" target="_blank" rel="noopener noreferrer" aria-label="Order online"><img class="adImage" src="eom_ad.png" alt="EOM-YF1 / EOM-YF2 yellow filter"></a><div class="adFoot"><a class="adOrder" href="https://forms.gle/JF75qJpZSKAEaaqc8" target="_blank" rel="noopener noreferrer">Order online ↗</a></div></dialog>
+<script>
+(()=>{const d=document.getElementById('eomAd'), b=document.getElementById('eomAdOpen');let prev='';b.addEventListener('click',()=>{prev=document.body.style.overflow;d.showModal();document.body.style.overflow='hidden';});document.getElementById('eomAdClose').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{document.body.style.overflow=prev;b.focus({preventScroll:true});});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});})();
 </script>
 </body>
 </html>

@@ -1,10 +1,11 @@
-const CACHE = 'osdi-en-v1-offline';
+const CACHE = 'osdi-en-v2-offline';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './logo_eom.png',
-  './logo_yes.jpg'
+  './logo_yes.jpg',
+  './eom_ad.png'
 ];
 
 // First install: save the complete calculator locally so it can run offline.
@@ -20,7 +21,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE && key.startsWith('osdi-en-')).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -32,7 +33,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
 
   event.respondWith((async () => {
     try {
@@ -49,11 +50,12 @@ self.addEventListener('fetch', event => {
       }
       return response;
     } catch (err) {
-      const cached = await caches.match(request, { ignoreSearch: true });
+      const cache = await caches.open(CACHE);
+      const cached = await cache.match(request, { ignoreSearch: true });
       if (cached) return cached;
 
       if (request.mode === 'navigate') {
-        return (await caches.match('./index.html')) || (await caches.match('./'));
+        return (await cache.match('./index.html')) || (await cache.match('./'));
       }
       throw err;
     }
